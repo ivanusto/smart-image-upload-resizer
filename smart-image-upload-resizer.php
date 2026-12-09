@@ -3,7 +3,7 @@
  * Plugin Name: Smart Image Upload Resizer
  * Plugin URI: https://github.com/ivanusto/smart-image-upload-resizer
  * Description: Automatically resizes uploaded images to configurable maximum dimensions, with WebP and AVIF support.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: Ivan Lin
  * Author URI: https://yblog.org/
  * Text Domain: smart-image-upload-resizer

@@ -28,7 +28,7 @@ Smart Image Upload Resizer is a simple yet powerful WordPress plugin that automa
 * Website loading speed optimization
 * Websites requiring unified image dimension management
 
-This plugin's functionality is also integrated into [Omni Webmaster & SEO Suite](https://wordpress.org/plugins/omni-webmaster-seo-suite/) ([GitHub](https://github.com/ivanusto/omni-webmaster-seo-suite)), an all-in-one webmaster toolkit by the same author. Do not run both at once — the suite automatically yields to this standalone plugin to avoid resizing images twice.
+This plugin's functionality is also integrated into [Omni Webmaster & SEO Suite](https://wordpress.org/plugins/omni-webmaster-seo-suite/) ([GitHub](https://github.com/ivanusto/omni-webmaster-seo-suite)), an all-in-one webmaster toolkit by the same author. Do not run both at once; the suite automatically yields to this standalone plugin to avoid resizing images twice.
 
 == Installation ==
 1. Download and install "Smart Image Upload Resizer" from the WordPress plugin directory
@@ -62,14 +62,17 @@ Since 1.3.0, any failure (unreadable image, missing GD function, save error) let
 
 == Changelog ==
 
+= 1.4.1 =
+* Tested against WordPress 7.2. In 7.2 the media library grid, the Add New Media File page and every media modal use the client-side pipeline when it is enabled. With GD available the plugin still turns it off, so uploads from all of them are resized to the configured bounds on the server.
+
 = 1.4.0 =
 * Fixed: WordPress 7.1 silently voided the configured maximum dimensions. Its client-side media processing scales the image in the browser and posts the result back, so the server-side resize was either discarded (the browser's own 2560px copy replaced the main file) or rejected with a 400, because core validates an `original` sideload against the stored dimensions. While GD is available the plugin now keeps the pipeline server-side through the `wp_client_side_media_processing_enabled` filter
 * Fixed: sub-sizes posted back to `/wp/v2/media/{id}/sideload` were resized a second time despite already being sized by the browser. Sideloads, and media created with `generate_sub_sizes=false`, are now left untouched
 * Tested against WordPress 7.1
 
 = 1.3.0 =
-* Improvement: Fail-safe uploads — if any resize step fails, the original image is now uploaded unchanged instead of the whole upload being aborted with an error
-* Improvement: Runtime GD check — if the GD extension disappears after activation, resizing is skipped safely instead of causing a fatal error on upload; a notice is shown on the settings page
+* Improvement: Fail-safe uploads: if any resize step fails, the original image is now uploaded unchanged instead of the whole upload being aborted with an error
+* Improvement: Runtime GD check: if the GD extension disappears after activation, resizing is skipped safely instead of causing a fatal error on upload; a notice is shown on the settings page
 * Internationalization: All user-facing strings are now translatable (English base) with a bundled Traditional Chinese (zh_TW) translation
 * Cleanup: Fixed invalid plugin header fields and updated license metadata to GPLv2 or later
 
@@ -151,7 +154,7 @@ Wordpress 是很流行的 CMS 系統，很多網站都採用這個來部署，�
 * 需要最佳化網站載入速度
 * 需要統一管理圖片尺寸的網站
 
-本外掛的功能也已整合進 [Omni Webmaster & SEO Suite](https://wordpress.org/plugins/omni-webmaster-seo-suite/)（[GitHub](https://github.com/ivanusto/omni-webmaster-seo-suite)），同作者的一站式站長工具套件。請勿與本外掛同時啟用——套件偵測到本外掛時會自動停用對應模組，避免圖片被重複縮圖。
+本外掛的功能也已整合進 [Omni Webmaster & SEO Suite](https://wordpress.org/plugins/omni-webmaster-seo-suite/)（[GitHub](https://github.com/ivanusto/omni-webmaster-seo-suite)），同作者的一站式站長工具套件。請勿與本外掛同時啟用，套件偵測到本外掛時會自動停用對應模組，避免圖片被重複縮圖。
 
 == Installation ==
 
@@ -193,14 +196,17 @@ Wordpress 是很流行的 CMS 系統，很多網站都採用這個來部署，�
 
 == Changelog ==
 
+= 1.4.1 =
+* 已針對 WordPress 7.2 測試。7.2 的媒體庫格狀檢視、新增媒體檔案頁與所有媒體視窗，在啟用用戶端處理時都改走這條流程。只要 GD 可用，外掛仍會關閉它，因此從這些地方上傳的圖片都會在伺服器端縮到設定的尺寸。
+
 = 1.4.0 =
 * 修正：WordPress 7.1 會讓設定的最大尺寸失效。它的用戶端媒體處理在瀏覽器裡縮圖後再回傳，導致伺服器端的縮圖結果不是被瀏覽器自己的 2560px 版本覆蓋，就是因為核心會用已儲存的尺寸驗證 `original` sideload 而直接回 400。只要 GD 可用，外掛現在會透過 `wp_client_side_media_processing_enabled` 濾鏡把流程留在伺服器端
 * 修正：回傳到 `/wp/v2/media/{id}/sideload` 的各尺寸縮圖會被重複縮一次，但它們已經由瀏覽器縮好了。現在 sideload 以及帶 `generate_sub_sizes=false` 的媒體建立都不再處理
 * 已針對 WordPress 7.1 測試
 
 = 1.3.0 =
-* 改善：上傳失敗安全機制——任何縮圖步驟失敗時，直接以原圖放行上傳，不再中斷整個上傳流程
-* 改善：執行期 GD 檢查——若啟用後 GD 擴充功能消失，縮圖會被安全略過而非在上傳時發生致命錯誤，並在設定頁顯示提示
+* 改善：上傳失敗安全機制：任何縮圖步驟失敗時，直接以原圖放行上傳，不再中斷整個上傳流程
+* 改善：執行期 GD 檢查：若啟用後 GD 擴充功能消失，縮圖會被安全略過而非在上傳時發生致命錯誤，並在設定頁顯示提示
 * 國際化：所有介面文字改為可翻譯（英文為基底），並內建繁體中文（zh_TW）翻譯
 * 整理：修正外掛標頭欄位並將授權資訊更新為 GPLv2 or later
 
